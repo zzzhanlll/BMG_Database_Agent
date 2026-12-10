@@ -539,124 +539,145 @@ def show_visualization_dialog(
                 mime="image/png",
             )
 
-@st.dialog("数据清洗和分析")
+@st.dialog(st.session_state.lang["agent"]["cleaning_dialog_title"])
 def show_data_cleaning_dialog(raw_data, conversation_id, idx):
-    """
-    数据清洗对话框
-    """
+    """显示数据清洗和分析对话框。"""
+    agent = st.session_state.lang["agent"]
     try:
         raw_data = standardize_bmg_columns(raw_data)
     except ValueError as e:
-        st.error(f"查询结果列名不符合清洗要求：{e}")
+        st.error(
+            agent["cleaning_column_error"].format(error=e)
+        )
         return
-
     st.markdown("---")
-    st.title("清洗规则")
-    st.markdown("""1. **分组选择**：用户可以按组选择要分析的列
-    - C/H/O 组（元素组成）
-    - ash/fc/volatile 组（工业分析）
-    - H2/CO/CO2/CH4 组（产物气体）
-2. **自动归一化**：对操作参数（ER、T、Agent_biomass_ratio）自动进行 **min-max 归一化**（缩放到0-1范围）
-3. **删除空值**：清洗过程中会删除选中列中**任何一行存在空值**的行（完整行删除）\n
-**注意**：Agent_biomass_ratio对应不同气化剂，请注意区分。\n
-**有特殊需求可以保存清洗前数据，并手动清洗。**""")
+    st.title(agent["cleaning_rules_title"])
+    st.markdown(agent["cleaning_rules_content"])
     st.markdown("---")
-
-    # 感兴趣的列 - 注意修正列名
-    interest_columns = ['C', 'H', 'O', 'ash', 'fc', 'volatile',
-                        'T', 'ER', 'Agent_biomass_ratio',
-                        'H2', 'CO', 'CO2', 'CH4']
-
-    available_columns = [col for col in interest_columns if col in raw_data.columns]
-
-    # 按组检查
-    cho_avail = all(col in available_columns for col in ['C', 'H', 'O'])
-    afv_avail = all(col in available_columns for col in ['ash', 'fc', 'volatile'])
-    hccc_avail = all(col in available_columns for col in ['H2', 'CO', 'CO2', 'CH4'])
-
-    st.markdown("### 选择要分析的列（按组选择）")
-
-    # 创建复选框
+    interest_columns = [
+        "C", "H", "O",
+        "ash", "fc", "volatile",
+        "T", "ER", "Agent_biomass_ratio",
+        "H2", "CO", "CO2", "CH4",
+    ]
+    available_columns = [
+        col for col in interest_columns
+        if col in raw_data.columns
+    ]
+    # 检查各组是否完整。
+    cho_avail = all(
+        col in available_columns
+        for col in ["C", "H", "O"]
+    )
+    afv_avail = all(
+        col in available_columns
+        for col in ["ash", "fc", "volatile"]
+    )
+    hccc_avail = all(
+        col in available_columns
+        for col in ["H2", "CO", "CO2", "CH4"]
+    )
+    st.markdown(agent["select_analysis_columns"])
     if cho_avail:
-        c_selected = st.checkbox("C/H/O组", value=True)
+        c_selected = st.checkbox(
+            agent["cho_group"],
+            value=True,
+        )
     else:
         c_selected = False
-        st.warning("C/H/O组数据不完整")
-
+        st.warning(agent["cho_group_incomplete"])
     if afv_avail:
-        a_selected = st.checkbox("ash/fc/volatile组", value=True)
+        a_selected = st.checkbox(
+            agent["afv_group"],
+            value=True,
+        )
     else:
         a_selected = False
-        st.warning("ash/fc/volatile组数据不完整")
-
+        st.warning(agent["afv_group_incomplete"])
     if hccc_avail:
-        h_selected = st.checkbox("H2/CO/CO2/CH4组", value=True)
+        h_selected = st.checkbox(
+            agent["gas_group"],
+            value=True,
+        )
     else:
         h_selected = False
-        st.warning("产物气体组数据不完整")
-
-    # 其他列
-    other_cols = ['T', 'ER', 'Agent_biomass_ratio']
+        st.warning(agent["gas_group_incomplete"])
+    # 参数列保持原始列名，避免与数据字段不一致。
+    other_cols = ["T", "ER", "Agent_biomass_ratio"]
     other_selected = {}
     for col in other_cols:
         if col in available_columns:
-            other_selected[col] = st.checkbox(col, value=True)
-
-    # 构建选中列列表
+            other_selected[col] = st.checkbox(
+                col,
+                value=True,
+            )
     selected = []
     if c_selected and cho_avail:
-        selected.extend(['C', 'H', 'O'])
+        selected.extend(["C", "H", "O"])
     if a_selected and afv_avail:
-        selected.extend(['ash', 'fc', 'volatile'])
+        selected.extend(["ash", "fc", "volatile"])
     if h_selected and hccc_avail:
-        selected.extend(['H2', 'CO', 'CO2', 'CH4'])
-
+        selected.extend(["H2", "CO", "CO2", "CH4"])
     for col in other_cols:
         if col in available_columns and other_selected.get(col, False):
             selected.append(col)
-
     if not selected:
-        st.error("没有可分析的列")
+        st.error(agent["no_analysis_columns"])
         return
-
-    if st.button("开始清洗和分析", type="primary"):
-        with st.spinner("清洗数据中..."):
+    if st.button(agent["start_cleaning"], type="primary"):
+        with st.spinner(agent["cleaning_loading"]):
             cleaned_data = clean_bmg_data(raw_data, selected)
-
             if cleaned_data.empty:
-                st.error("清洗后无有效数据，请确定每一行都有值")
+                st.error(agent["cleaning_empty"])
                 return
-
-            st.success(f"清洗完成，有效数据: {len(cleaned_data)} 行")
-
-            # 显示归一化说明
-            normalized_cols = [col for col in ['ER', 'T', 'Agent_biomass_ratio']
-                               if col in selected]
+            st.success(
+                agent["cleaning_complete"].format(
+                    count=len(cleaned_data)
+                )
+            )
+            normalized_cols = [
+                col
+                for col in ["ER", "T", "Agent_biomass_ratio"]
+                if col in selected
+            ]
             if normalized_cols:
-                st.info(f"已对以下列进行min-max归一化: {', '.join(normalized_cols)}")
-                # 显示归一化后的统计信息
+                st.info(
+                    agent["normalized_columns"].format(
+                        columns=", ".join(normalized_cols)
+                    )
+                )
                 for col in normalized_cols:
                     if col in cleaned_data.columns:
                         st.write(
-                            f"**{col}**: 最小值={cleaned_data[col].min():.3f}, 最大值={cleaned_data[col].max():.3f}, 平均值={cleaned_data[col].mean():.3f}")
-
-            # 显示清洗后数据
-            st.markdown("### 清洗后数据")
+                            agent["normalized_statistics"].format(
+                                column=col,
+                                minimum=cleaned_data[col].min(),
+                                maximum=cleaned_data[col].max(),
+                                mean=cleaned_data[col].mean(),
+                            )
+                        )
+            st.markdown(agent["cleaned_data_heading"])
             st.dataframe(cleaned_data, use_container_width=True)
-
-            excel_path = os.path.join(st.session_state.file_path, "records/graph")
-            param = {"data": cleaned_data,
-                     "excel_path": excel_path,
-                     "conversation_id": conversation_id,
-                     "idx": idx}
-
-            st.session_state.viz_cleaned_data_params[f"{st.session_state.loaded_conversation_id}_{idx}"] = param
-
-            st.info("点击返回可以进行查看可视化图表和保存清洗后数据")
-
+            excel_path = os.path.join(
+                st.session_state.file_path,
+                "records/graph",
+            )
+            param = {
+                "data": cleaned_data,
+                "excel_path": excel_path,
+                "conversation_id": conversation_id,
+                "idx": idx,
+            }
+            keep_idx = f"{st.session_state.loaded_conversation_id}_{idx}"
+            st.session_state.viz_cleaned_data_params[keep_idx] = param
+            st.info(agent["cleaning_return_hint"])
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
-        if st.button("返回", type="primary", use_container_width=True):
+        if st.button(
+            agent["back"],
+            type="primary",
+            use_container_width=True,
+        ):
             st.rerun()
 
 
@@ -1441,6 +1462,7 @@ with st.sidebar:
                         "👁️",
                         key=f"preview_{conv['id']}",
                         help=agent["preview_conversation_help"],
+                        use_container_width=True,
                     ):
                         show_conversation_preview(conv)
 
@@ -1449,6 +1471,7 @@ with st.sidebar:
                         "🗑️",
                         key=f"delete_{conv['id']}",
                         help=agent["delete_conversation_help"],
+                        use_container_width=True,
                     ):
                         deleted_id = conv["id"]
 
