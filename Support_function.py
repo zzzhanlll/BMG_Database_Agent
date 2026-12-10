@@ -74,7 +74,7 @@ class HistoryManager:
             对话标题
         """
         if not messages:
-            return f"对话 {conversation_id}"
+            return f"Conversation {conversation_id}"
 
         # 查找第一个人类消息作为标题
         for msg in messages:
@@ -96,7 +96,7 @@ class HistoryManager:
                         return title
 
         # 如果没有找到合适的内容，返回对话ID
-        return f"对话 {conversation_id}"
+        return f"Conversation {conversation_id}"
 
     def load_conversation(self, conversation_id: str) -> tuple[bool, Optional[List[Dict[str, Any]]]]:
         """

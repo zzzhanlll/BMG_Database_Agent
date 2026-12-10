@@ -1043,7 +1043,13 @@ def task_execution(question: str) -> Generator:
 
             summary_result = summarize_dataframe(convert_data)
 
-            third_question = "请根据'summary_result'进行总结。\n" + "summary_result：\n" + summary_result
+            third_question = (
+                "请根据'summary_result'进行总结。\n"
+                "请按照用户原始问题的语言回答；"
+                "如果用户明确指定回答语言，优先使用指定语言。\n\n"
+                f"用户原始问题：\n{question}\n\n"
+                f"summary_result：\n{summary_result}"
+            )
             # 获取答案
             try:
                 answer_response =invoke_conversation(
