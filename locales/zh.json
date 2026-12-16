@@ -121,7 +121,6 @@
     "Keywords": "文章关键词",
     "WOS_Link": "Web of Science 记录链接"
   },
-
   "unknown": "未知",
   "caption_paper_entry": "论文 / 数据记录",
   "caption_paper_id": "论文 ID",
@@ -187,10 +186,9 @@
 },
 "intro": {
   "title": "📖 BMG Database 介绍",
-  "subtitle": "**Biomass Gasification Database Interactive Agent**\n\n一个结合 Neo4j 知识图谱与大语言模型的生物质气化实验数据查询工具。您可以通过自然语言检索数据，也可以查看实验数据之间的图谱关系。",
+  "subtitle": "**Biomass Gasification Database Interactive Agent Software**\n\n一个结合 Neo4j 知识图谱与大语言模型的生物质气化实验数据查询工具。您可以通过自然语言检索数据，也可以查看实验数据之间的图谱关系。",
   "page_caption": "本页面介绍应用功能与使用方法；节点、关系和属性详情请查看侧边栏中的 Knowledge Graph 页面。",
   "toc_title": "目录",
-
   "overview": "应用概览",
   "features": "主要功能",
   "quick_start": "快速开始",
@@ -201,10 +199,8 @@
   "example_questions": "示例问题",
   "notes": "使用注意事项",
   "faq": "常见问题",
-
   "overview_content": "BMG Agent 面向生物质气化实验数据的检索与探索，主要包含三个部分：\n\n1. **Interactive Agent**：通过自然语言提出问题，查看查询结果及文字总结。\n2. **Knowledge Graph**：查看数据库结构，并使用 Cypher 绘制节点和关系。\n3. **Settings**：配置模型接口和文件保存路径。\n\n当问题需要查询数据库时，系统会尝试根据数据库 Schema 生成 Cypher，执行查询并展示结果。模型生成的查询和总结可能存在偏差，建议结合原始结果检查。",
   "overview_info": "数据库字段、节点类型和关系结构已集中展示在 Knowledge Graph 页面，本页面不再重复列出。",
-
   "feature_query_title": "#### 💬 自然语言查询",
   "feature_query_content": "- 使用日常语言描述检索需求。\n- 自动生成 Cypher 查询。\n- 查看查询说明、Cypher、结果表格和文字总结。",
   "feature_analysis_title": "#### 📊 数据清洗与分析",
@@ -217,7 +213,6 @@
   "feature_converter_content": "- 尝试将普通查询转换为图谱可视化查询。\n- 转换后可检查并修改 Cypher。\n- 确认后手动执行，不会自动更新图谱。",
   "feature_conversation_title": "#### 🗂️ 对话管理",
   "feature_conversation_content": "- 在侧边栏新建、加载、预览或删除对话。\n- 对话记录保存在所选路径下。\n- 通过「快速开始」使用预定义问题。",
-
   "check_connection_title": "1. 检查数据库连接",
   "check_connection_content": "返回 **Interactive Agent 主页面**，查看 Neo4j 连接状态。\n\n数据库连接参数由应用的 Streamlit secrets 配置提供。如果连接失败，请检查数据库地址、账号、密码和网络连接。",
   "configure_model_title": "2. 配置 AI 模型",
@@ -227,10 +222,8 @@
   "save_path_content": "在 **Settings → 路径设置 / Path Settings** 中填写服务器上已有的路径。\n\n应用会在所选路径下使用 `records` 目录保存对话、日志、表格和图表。如果应用部署在远程服务器上，这个路径指的是**服务器文件系统**，不是浏览器所在电脑的本地路径。\n\n如需保存到自己的电脑，请在相关位置使用「下载」按钮。",
   "create_conversation_title": "4. 创建对话",
   "create_conversation_content": "回到主页面，在数据库和模型均已连接后：\n\n- 点击页面中的 **「创建对话」**；或\n- 点击侧边栏中的 **「➕ 新建对话」**。\n\n创建对话后，主页面底部会出现输入框。新建或加载对话时，应用会初始化模型和对话链。",
-
   "ask_questions_content": "在主页面的输入框中描述问题，例如：\n\n> 帮我找到含有生物质 beech 的实验数据。\n\n对于需要查询数据库的问题，系统通常会按以下流程处理：\n\n1. 理解问题并生成查询计划。\n2. 根据当前数据库 Schema 生成 Cypher。\n3. 执行查询并展示结果表格。\n4. 根据结果摘要生成文字回答。\n\n您可以展开 **「🤔 推理过程」** 查看简短查询计划，展开 **「🔍 Cypher查询」** 查看生成的 Cypher。",
   "ask_questions_warning": "普通查询按照当前提示词通常最多返回 20 行，具体仍应以实际生成的 Cypher 和结果为准。文字总结基于查询结果摘要，不一定代表数据库全部数据。",
-
   "save_results_title": "保存查询结果",
   "save_results_content": "在主页面的查询结果附近，点击 **「获得数据」**。\n\n应用会尝试将结果保存为 Excel 文件。保存后，相关结果区域可提供：\n\n- **「数据分析」**：进入数据清洗与分析对话框。\n- **「📥 下载数据（手动选择路径）」**：下载 Excel 文件。\n\n保存位置通常为所选路径下的 `records/table` 目录。",
   "save_results_warning": "当前「获得数据」逻辑会在特定条件下尝试移除查询中的 `LIMIT 20` 后重新查询；这不是可靠的完整数据导出机制。请核对最终文件内容，不要仅凭按钮提示认定数据完整。",
@@ -239,7 +232,6 @@
   "cleaning_rules_title": "查看当前清洗规则",
   "cleaning_rules_content": "- **完整行筛选**：选中列中只要有空值，所在行就会被删除；数值转换后产生空值的行也会被删除。\n- **数值提取**：代码会从字符串中提取第一个匹配的数字。如果原值是区间、带不等式或包含多个数字，提取结果可能不符合原始含义，建议对照原始数据检查。\n- **组内比例归一化**：当完整选择某一组时，按每行该组的总和进行归一化，得到比例值，而不是直接乘以 100 的百分数。\n- **参数归一化**：`ER`、`T` 和 `Agent_biomass_ratio` 在选中的有效数据中分别进行 min-max 归一化；常数列会设为 0。\n- **温度处理**：带 `C` 的温度值会尝试转换为 K；无单位值默认按 K 处理，然后再参与归一化。",
   "analysis_info": "小提琴图和相关系数热图需要足够的有效数值与变化；数据不足、只有常数列或清洗后无有效行时，部分图表可能无法生成。",
-
   "graph_content": "在侧边栏打开 **📊 BMG Database Knowledge Graph** 页面，可以：\n\n- 查看 Schema、节点类型统计及关系结构。\n- 使用默认 Cypher 查看示例图谱。\n- 编辑图谱查询并手动执行。\n- 使用 Cypher 转换器尝试转换普通查询。",
   "default_graph_title": "使用默认图谱查询",
   "default_graph_content": "1. 在 Knowledge Graph 页面找到 **「输入 Cypher 查询」**。\n2. 页面中已经提供默认图谱 Cypher。\n3. 点击 **「▶ 执行查询并更新图谱」**。\n4. 查看图谱以及节点数、关系数。\n\n如需恢复默认查询，点击 **「恢复默认查询」**。恢复后需要再次手动执行。",
@@ -247,14 +239,10 @@
   "convert_graph_content": "1. 在主页面展开 **「🔍 Cypher查询」**，复制普通查询。\n2. 前往 Knowledge Graph 页面，展开 **「🔄 Cypher转换器」**。\n3. 粘贴普通 Cypher，点击 **「转换为图谱 Cypher」**。\n4. 检查转换后的查询和说明。\n5. 点击 **「使用转换后的查询」**，将结果填入图谱编辑器。\n6. 点击 **「▶ 执行查询并更新图谱」**。",
   "graph_info": "转换器需要数据库 Schema 和已初始化的模型。如果提示找不到模型，请先在 Settings 测试连接，再返回主页面新建或加载对话，然后重新进入图谱页面。",
   "graph_warning": "普通表格查询与图谱查询的返回格式不同。图谱查询需要返回节点、关系及其固定别名；转换器也不保证能处理所有聚合、多关系或复杂查询。请在执行前检查转换后的筛选条件、排序和结果限制。",
-
   "history_content": "主页面左侧的 **「💬 对话历史」** 提供以下操作：\n\n- 点击对话标题：加载历史对话。\n- 点击 **👁️**：预览对话。\n- 点击 **🗑️**：删除对话。\n- 点击 **「➕ 新建对话」**：开始新会话。\n- 点击 **「🔄 刷新列表」**：重新读取历史记录。\n\n对话记录保存在当前保存路径的 `records/chat_history` 目录中。切换保存路径后，显示的历史列表也会对应切换。",
-
   "examples_content": "您可以直接输入问题，也可以使用主页面侧边栏的 **「💡 快速开始」**。\n\n| 查询目的 | 示例问题 |\n| --- | --- |\n| 原料名称 | 帮我找到含有生物质 beech 的实验数据。 |\n| 温度条件 | 温度在 600–800°C 之间的实验有哪些？ |\n| 排序与最值 | 帮我找到 ER 最大的实验数据。 |\n| 非空条件 | 找到 ash、volatile、fc、C、H、O 均非空的实验数据。 |\n| 气化剂 | 哪些实验使用了 Steam-Air 作为气化剂？ |",
   "examples_caption": "示例能否获得有效结果取决于数据库中的实际数据、字段格式以及模型生成的 Cypher。",
-
   "notes_content": "- **查询结果有限**：普通问答通常先返回最多 20 行；不应将少量结果直接视为数据库全貌。\n- **检查查询语义**：模型可能误解筛选条件、单位、排序或字段含义。对重要结果，建议查看并核对 Cypher。\n- **检查数值和单位**：数据库中可能存在数字、字符串、空值或带单位的值；自动转换和清洗未必适用于所有格式。\n- **谨慎解释统计图**：图表基于清洗后保留下来的数据，删除缺失值和归一化都可能影响解释。\n- **检查导出结果**：保存前后应核对筛选条件、文件行数和内容，尤其是需要完整数据时。\n- **保护原始数据**：清洗前建议下载或保存原始查询结果，以便后续检查和手动处理。\n- **数据库权限**：只读提示词是模型行为约束，不代替 Neo4j 数据库账户的权限控制。",
-
   "faq_create_title": "为什么无法创建对话？",
   "faq_create_content": "请确认：\n\n1. 主页面显示 Neo4j 连接成功。\n2. 在 Settings 中填写了正确的模型地址、密钥和模型名称。\n3. 点击测试连接并确认测试成功。\n4. 网络和模型服务可用。",
   "faq_model_title": "为什么转换器提示找不到模型？",
@@ -267,12 +255,10 @@
   "faq_no_data_content": "清洗会删除选中列中存在空值或无法提取有效数字的行。如果符合条件的完整数据不足，可能得到空结果。\n\n可以减少选中的列，或者先下载原始查询结果检查数据格式。",
   "faq_history_title": "为什么看不到之前的对话？",
   "faq_history_content": "请检查 Settings 中的文件保存路径是否与之前一致。历史记录从当前路径下的 `records/chat_history` 读取；切换路径后，不会自动合并其他路径中的记录。",
-
-  "footer": "BMG Database Interactive Agent · 如需了解数据库结构与节点属性，请前往 Knowledge Graph 页面。"
+  "footer": "Biomass Gasification Database Interactive Agent Software · 如需了解数据库结构与节点属性，请前往 Knowledge Graph 页面。"
 },
 "agent": {
   "markdown_render_error": "Markdown 渲染错误：{error}",
-
   "preview_dialog_title": "对话预览",
   "preview_title": "**标题**：{title}",
   "preview_id": "**ID**：{id}",
@@ -282,10 +268,8 @@
   "preview_user": "**用户**：{content}...",
   "preview_assistant": "**助手**：{content}...",
   "preview_remaining": "... 还有 {count} 条消息",
-
   "duplicate_columns_error": "查询结果包含重复列名：{columns}。请在 Cypher 中使用不同的 AS 别名。",
   "conflicting_columns_error": "查询结果同时包含 '{source}' 和 '{target}'，无法确定应该使用哪一列。请在 Cypher 中通过 AS 指定唯一列名。",
-
   "plot_no_data": "没有可用于绘图的数据。",
   "plot_no_numeric_columns": "数据中没有数值列，无法生成图表。",
   "violin_plot_title": "小提琴图",
@@ -296,7 +280,6 @@
   "heatmap_title": "相关系数热图",
   "heatmap_not_enough_data": "没有足够的有效数据生成相关系数热图。",
   "heatmap_minimum_requirements": "相关系数热图至少需要两行数据和两个数值列。",
-
   "visualization_dialog_title": "数据可视化",
   "visualization_no_data": "没有可显示的数据",
   "visualization_loading": "生成可视化图表...",
@@ -308,7 +291,6 @@
   "save_heatmap": "保存热图",
   "heatmap_saved": "热图已保存：{path}",
   "download_heatmap": "📥 下载热图",
-
   "cleaning_dialog_title": "数据清洗和分析",
   "cleaning_column_error": "查询结果列名不符合清洗要求：{error}",
   "cleaning_rules_title": "清洗规则",
@@ -330,7 +312,6 @@
   "cleaned_data_heading": "### 清洗后数据",
   "cleaning_return_hint": "点击返回可以查看可视化图表和保存清洗后数据",
   "back": "返回",
-
   "unknown_chain_error": "未知的对话链名称：{name}",
   "connection_failed": "无法连接 Neo4j 数据库或 AI 模型",
   "agent_connection_failed": "❌ 无法连接交互助手：{error}",
@@ -340,7 +321,6 @@
   "model_empty_response": "模型响应中无内容或格式生成出错：\n",
   "model_invalid_response": "模型响应格式生成出错：\n",
   "ask_again": "\n请重新提问。\n",
-
   "querying_data": "数据查询中...",
   "query_no_matches": "查询成功，但没有找到匹配的数据。",
   "data_fetch_error": "获取数据环节出错：{error}\n",
@@ -348,12 +328,10 @@
   "answer_model_error": "答案模型响应错误：{error}\n",
   "summary_error": "数据总结出现错误：{error}\n",
   "task_execution_error": "任务执行中发生错误：{error}\n",
-
   "reasoning_process": "🤔 推理过程",
   "cypher_query": "🔍 Cypher查询",
   "history_path_mismatch": "当前状态文件与当前路径不匹配，请检查",
   "history_file_missing": "当前状态文件不存在，请检查",
-
   "query_result_hint": "查询数据如下（表格最多显示20条数据，总结分析也是基于表格数据。如有需要，可点击“获得数据”保存所有数据）",
   "all_data_displayed": "已展示全部数据",
   "get_data": "获得数据",
@@ -366,15 +344,13 @@
   "cleaned_data_saved": "清洗数据已保存：{path}",
   "download_cleaned_data": "📥 下载清洗数据（手动选择路径）",
   "dialog_open_error": "数据清洗或可视化图表无法弹出窗口",
-
   "neo4j_connected": "✅ Neo4j 数据库连接成功",
   "neo4j_connection_failed": "❌ Neo4j 数据库连接失败：{error}",
-  "main_title": "🌱 生物质气化数据库交互助手",
+  "main_title": "🌱 生物质气化数据库交互助手软件",
   "current_conversation_id": "当前对话 ID：{id}",
   "no_conversation_id": "无",
   "model_connected": "✅ AI 模型连接成功",
   "model_not_connected": "⚠️ 尚未连接 AI 模型",
-
   "conversation_history": "### 💬 对话历史",
   "current_loaded": "📁 当前加载：{id}",
   "load_conversation_help": "点击加载此对话（{time}）",
@@ -385,12 +361,10 @@
   "new_conversation": "➕ 新建对话",
   "refresh_history": "🔄 刷新列表",
   "unknown_history_message": "历史记录出现未知消息类型：type={type!r}，role={role!r}",
-
   "welcome": "👋 欢迎使用知识图谱助手！\n\n**你可以尝试：**\n- 查询生物质气化相关数据\n- 了解节点和关系的含义\n- 根据温度、原料等条件筛选数据\n- 使用知识图谱可视化功能\n\n请点击下方创建对话，开始对话。",
   "create_conversation": "创建对话",
   "chat_placeholder": "请输入你的问题...",
   "quick_start": "💡 快速开始",
-
   "question_beech": "帮我找到含有生物质'beech'的实验数据",
   "question_temperature": "温度在600-800°C之间的实验有哪些？",
   "question_max_er": "帮我找到ER最大的实验数据",
