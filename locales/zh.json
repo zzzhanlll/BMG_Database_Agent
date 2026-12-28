@@ -45,7 +45,8 @@
     "page_openrouter_key_instruction": "请登录 OpenRouter 创建自己的 API Key，并填写到上方设置中。",
     "page_openrouter_link": "🔗 **[访问 OpenRouter 官网](https://openrouter.ai)**",
     "page_openrouter_models_heading": "**3. 免费模型示例**",
-    "page_openrouter_models_caption": "点击代码块右上角的复制按钮，即可复制模型名称。"
+    "page_openrouter_models_caption": "点击代码块右上角的复制按钮，即可复制模型名称。",
+    "page_openrouter_models_info": "以下免费模型可能会随时间变化或失效，请以 OpenRouter 官方模型列表为准。"
   },
   "kg": {
     "page_title": "📊 BMG 知识图谱",
