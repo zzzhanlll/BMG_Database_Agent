@@ -45,7 +45,8 @@
     "page_openrouter_key_instruction": "Please sign in to OpenRouter, create your own API Key, and enter it in the settings above.",
     "page_openrouter_link": "🔗 **[Visit the OpenRouter website](https://openrouter.ai)**",
     "page_openrouter_models_heading": "**3. Free Model Examples**",
-    "page_openrouter_models_caption": "Click the copy button in the upper-right corner of a code block to copy the model name."
+    "page_openrouter_models_caption": "Click the copy button in the upper-right corner of a code block to copy the model name.",
+    "page_openrouter_models_info": "The free models listed below may become unavailable over time. Please refer to the official OpenRouter model list for the latest availability."
       },
   "kg": {
     "page_title": "📊 BMG Knowledge Graph",
