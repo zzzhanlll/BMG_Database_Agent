@@ -199,6 +199,8 @@ with model_settings:
         st.session_state.lang["settings"]["page_openrouter_models_heading"])
     st.caption(
         st.session_state.lang["settings"]["page_openrouter_models_caption"])
+    st.info(
+        st.session_state.lang["settings"]["page_openrouter_models_info"])
     st.code(
         "nvidia/nemotron-3-ultra-550b-a55b:free",
         language=None,)
