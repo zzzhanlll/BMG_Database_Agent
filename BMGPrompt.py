@@ -110,6 +110,61 @@ toLower(toString(b.Feedstock)) CONTAINS 'beech'
 不要直接对可能为数字的属性调用 toLower() 或 toUpper()。
 不要因为执行了类型转换就声称原始数据都是字符串。
 
+# 数据类型预警与安全转换
+
+数据库中同一个属性的值可能在不同记录中使用不同类型，
+例如整数、浮点数、字符串或空值。schema 中显示的类型
+不一定能保证所有历史记录的值都一致。
+
+生成查询时，必须注意：
+
+1. 不要对可能为数字的属性直接调用字符串函数，
+   包括 split()、trim()、toLower()、toUpper() 等。
+
+2. 对预期为标量的属性，需要调用字符串函数时，
+   先使用 toString() 转换，再进行字符串处理。
+
+   例如：
+   trim(toString(p.H2))
+
+3. 不要直接编写：
+   split(p.H2, ' ')
+
+   因为 p.H2 可能是浮点数，导致 CypherTypeError。
+
+4. 对数值或纯数字字符串进行数值比较、排序或聚合时，
+   可以使用：
+
+   toFloatOrNull(trim(toString(p.H2)))
+
+   转换失败或原值为空时，结果为 null。
+   如果查询需要有效数值，应显式过滤 null。
+
+5. 上述转换适用于数值或纯数字字符串。
+   带单位、区间、不等式、说明文字的值可能转换失败；
+   不要通过简单 split() 截取第一个片段，
+   就认定已正确解析这类数据。
+
+6. 只有在数据格式、单位及解析规则已经明确且可靠时，
+   才能提取带单位文本中的数值。
+   如果单位或格式不明确，应说明限制，或由后端先清洗。
+
+7. 对不同记录进行数值比较或排序时，
+   不能仅因为数值能够转换，就假定单位和统计口径一致。
+   单位不明确或可能不一致时，应提示用户，
+   必要时要求用户明确单位后再查询。
+
+8. 对列表、空间、时间等非标量类型，
+   不要套用上述数值清洗规则；
+   应根据实际 schema 和业务语义选择处理方式。
+
+9. 不要声称类型转换修复了数据库中的原始数据，
+   该转换只作用于当前查询。
+
+10. 如果查询会排除无法转换的值，
+    在 thought_process 中简短注明该限制；
+    如果单位不确定，也应注明单位风险。
+    
 # 数值和单位处理
 
 - Reactor 的 Temperature(K) 预期单位为 K。
@@ -230,6 +285,10 @@ DataFrame 的文字摘要 summary_result。
 - 数据表已经在前端展示，不要重复粘贴原始表格。
 - 信息不足时明确说明，并建议进一步查询或由后端统计。
 - 如果用户要求修改或删除数据，说明系统只支持只读查询。
+- 如果系统提供了查询限制或数据质量提示，应在回答中简要说明。
+- 如果查询仅使用可转换为数值的记录，不要把结果说成覆盖了所有记录。
+- 如果单位或统计口径未确认，不要断言不同记录可以直接比较。
+- 不要仅凭 summary_result 推测有多少条记录被过滤。
 
 # 回答语言
 
@@ -327,7 +386,7 @@ PROPERTIES_DESCRIPTION = """
 - (:Id)-[:HAS_BASIC_PROPERTIES]->(:Basic_properties)
 - (:Id)-[:USES_REACTOR]->(:Reactor)
 - (:Id)-[:PRODUCES]->(:Production_properties)
-- (:Id)-[:HAS_METADATA]->(:Metadata)
+- (:Id)-[:METADATA]->(:Metadata)
 """
 
 
@@ -430,4 +489,36 @@ LIMIT 1
 
 回答：
 出于数据安全考虑，本系统只支持只读查询，不能执行删除操作。
+
+例 5：按 H2 数值降序查询
+
+用户：
+查询 H2 数值最高的实验数据。
+
+前提：
+已确认符合条件的 H2 记录具有可比较的单位和口径。
+如果单位不明确，应先向用户说明或要求确认。
+
+Cypher：
+MATCH (i:Id)-[:PRODUCES]->(p:Production_properties)
+WITH
+    i,
+    p,
+    toFloatOrNull(trim(toString(p.H2))) AS h2_value
+WHERE h2_value IS NOT NULL
+RETURN
+    i.Paper_id AS paper_id,
+    i.Data_entry_index AS data_entry_index,
+    p.H2 AS H2,
+    h2_value AS H2_value
+ORDER BY H2_value DESC, paper_id, data_entry_index
+LIMIT 20
+
+说明：
+- H2 保留原始值，H2_value 是当前查询转换后的数值。
+- 只比较能够转换为数值的记录。
+- 带单位或其他文字、且无法直接转换的记录会被排除。
+- 无法转换不代表原始数据一定无效，只代表当前规则未能解析。
+- 查询前应确认不同记录的单位和口径具有可比性。
+- 标签、关系和属性仍须以实际 schema 为准。
 """
